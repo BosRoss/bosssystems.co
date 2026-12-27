@@ -1,0 +1,20 @@
+{
+ "_help": "used = we run it now. watch = we do not run it, but look again if it changes. 'version' is a command that prints the installed version.",
+ "used": [
+  {"name": "Betterleaks", "job": "finds keys before files go public", "source": "pypi:betterleaks-cli", "version": "~/.bl/bin/pip show betterleaks-cli"},
+  {"name": "Playwright", "job": "draws pages, covers and videos, and tests the site", "source": "npm:playwright", "version": "node -p \"require('playwright/package.json').version\"", "pinned": "Supplied by the cloud machine with a matching browser. Do not upgrade it."},
+  {"name": "openpyxl", "job": "builds the spreadsheets", "source": "pypi:openpyxl", "version": "pip show openpyxl"},
+  {"name": "pypdf", "job": "checks and edits PDFs", "source": "pypi:pypdf", "version": "pip show pypdf"},
+  {"name": "pdfplumber", "job": "reads text and tables from PDFs", "source": "pypi:pdfplumber", "version": "pip show pdfplumber"},
+  {"name": "ReportLab", "job": "draws print PDFs", "source": "pypi:reportlab", "version": "pip show reportlab"},
+  {"name": "Pillow", "job": "makes and checks images", "source": "pypi:pillow", "version": "pip show pillow"},
+  {"name": "FFmpeg", "job": "makes the short videos", "version": "ffmpeg -version", "pinned": "Comes with the cloud machine."},
+  {"name": "LibreOffice", "job": "recalculates spreadsheets for tests", "version": "soffice --version", "pinned": "Comes with the cloud machine."}
+ ],
+ "watch": [
+  {"name": "Strix", "source": "pypi:strix-agent", "why_not_now": "Needs a paid AI key. Only for systems we own or have written permission to test."},
+  {"name": "Claude-Mem", "source": "npm:claude-mem", "why_not_now": "Cloud machines are wiped, so its memory would not last here."},
+  {"name": "FreeLLMAPI", "source": "github:tashfeenahmed/freellmapi", "why_not_now": "Weaker models, and work passes through many companies."},
+  {"name": "Agent Reach", "source": "github:Panniantong/Agent-Reach", "why_not_now": "Uses personal logins. Its own page warns that sites may restrict the account."}
+ ]
+}
