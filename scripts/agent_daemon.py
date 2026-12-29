@@ -12,7 +12,9 @@ Task format (sent via ntfy topic bossai-agent-tasks):
   {"id": "...", "task": "...", "priority": "high|low"}
 """
 
+import fcntl
 import os
+import re
 import sys
 import json
 import subprocess
@@ -189,15 +191,24 @@ def is_signed(msg) -> bool:
         if len(secret) < 32 or not isinstance(msg, dict):
             return False
         task_id, ts, task, sig = (msg[k] for k in ("id", "ts", "task", "sig"))
-        if not all(isinstance(x, str) and x for x in (task_id, task, sig)) or abs(time.time() - float(ts)) > MAX_AGE:
+        if not all(isinstance(x, str) and x for x in (task_id, task, sig)) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", task_id):
+            return False
+        if len(str(ts)) > 20 or not abs(time.time() - float(ts)) <= MAX_AGE:
             return False
         want = hmac.new(secret.encode(), f"{task_id}|{ts}|{task}".encode(), hashlib.sha256).hexdigest()
         return hmac.compare_digest(want.encode(), sig.encode())
-    except (OSError, KeyError, TypeError, ValueError):
+    except Exception:  # anything odd means no
         return False
 
 
 def process_task(msg: dict, processed: set) -> None:
+    try:
+        _process_task(msg, processed)
+    except Exception as e:  # one bad message must never stall the ones after it
+        log.error(f"Task message failed: {type(e).__name__}")
+
+
+def _process_task(msg: dict, processed: set) -> None:
     if not is_signed(msg):
         log.warning("Refused a task with no valid signature")
         return
@@ -282,6 +293,12 @@ def subscribe_ntfy() -> None:
 
 def main():
     os.makedirs(DAEMON_HOME, exist_ok=True)
+    lock = open(os.path.join(DAEMON_HOME, "daemon.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        log.error("Another copy is already running. Stopping.")
+        return
     log.info("BOSS Agent Daemon starting...")
     ntfy_send("BOSS Agent Daemon is online and listening for tasks.", title="BOSS Agent — Online")
     subscribe_ntfy()

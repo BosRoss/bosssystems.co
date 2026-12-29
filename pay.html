@@ -145,6 +145,8 @@ var PRODUCTS = {
   full: {name:"Full Transformation", desc:"Complete AI system. Phone, follow-ups, reviews, scheduling, lead capture, marketing.", setup:5997, monthly:497},
 };
 
+// Only names on this list are ever shown as the payee. Add a real partner here: 'slug': 'Business Name'
+var PARTNERS = {};
 var SQUARE_LINK = null;
 var currentProduct = null;
 var partnerSlug = null;
@@ -155,7 +157,6 @@ function init() {
   var product = params.get('product');
   var amount = params.get('amount');
   var partner = (params.get('partner') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
-  var label = params.get('label');
   var success = params.get('success');
 
   if (success) {
@@ -173,18 +174,18 @@ function init() {
   // The card link is never taken from the web address: a stranger could swap in their own.
 
   // Partner payment mode
-  if (partner) {
+  if (Object.hasOwn(PARTNERS, partner)) {
     partnerSlug = partner;
-    partnerName = partner.replace(/-/g, ' ').replace(/\b\w/g, function(l){return l.toUpperCase()});
-    setupPartnerMode(partnerName, parseInt(amount) || 0, label || '');
+    partnerName = PARTNERS[partner];
+    setupPartnerMode(partnerName, parseInt(amount) || 0, '');
     return;
   }
 
   // BOSS product mode
-  if (product && PRODUCTS[product]) {
+  if (product && Object.hasOwn(PRODUCTS, product)) {
     showProduct(product);
   } else if (amount) {
-    showCustomAmount(parseInt(amount), label || 'BOSS Systems Service');
+    showCustomAmount(parseInt(amount), 'BOSS Systems Service');
   } else {
     document.getElementById('product-picker').classList.add('show');
   }

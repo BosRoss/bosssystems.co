@@ -788,7 +788,7 @@ function renderPartners(partners) {
     var time = a.timestamp ? new Date(a.timestamp).toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'}) : '';
     var decided = a.decidedAt ? new Date(a.decidedAt).toLocaleDateString('en-US', {month:'short',day:'numeric'}) : '';
     var pData = JSON.parse(localStorage.getItem('boss_partner_mgmt_'+name) || '{}');
-    var pRev = revData[name] || {total:0, weeks:0, lastReport:null};
+    var pRev = (Object.hasOwn(revData, name) && revData[name]) || {total:0, weeks:0, lastReport:null};
 
     var checkItem = function(key, label) {
       var done = pData[key];
@@ -908,7 +908,7 @@ function logRevenue() {
   var jobs = parseInt(document.getElementById('rev-jobs').value) || 0;
   if (!partner || isNaN(amount)) { alert('Select partner and enter amount.'); return; }
   var revData = JSON.parse(localStorage.getItem('boss_spp_revenue') || '{}');
-  if (!revData[partner]) revData[partner] = {total:0, weeks:0, history:[]};
+  if (!Object.hasOwn(revData, partner)) revData[partner] = {total:0, weeks:0, history:[]};
   revData[partner].total += amount;
   revData[partner].weeks += 1;
   revData[partner].lastReport = new Date().toISOString();
@@ -1072,10 +1072,23 @@ function copyReply(postId) {
 
 /* ═══ SITES PIPELINE ═══ */
 (function(){
+  // Synced data can hold text from outside. Anything that could act as code becomes a harmless look-alike.
+  function calm(v,k){
+    if(typeof v==='string'){
+      if(/(^|_)url$/.test(k||'')) return /^https?:\/\/[^\s"'<>`\\]+$/.test(v)?v:'';
+      if(k==='remix_prompt') return v;
+      if(k==='slug') return v.replace(/[^\w-]/g,'');
+      return v.replace(/[<>"'`\\\r]/g,function(c){return {'<':'‹','>':'›','"':'”',"'":'’','`':'’','\\':'/','\r':' '}[c];});
+    }
+    if(Array.isArray(v)) return v.map(function(x){return calm(x,k);});
+    if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(n){o[calm(n)]=n==='__proto__'?null:calm(v[n],n);});return o;}
+    return v;
+  }
   var PIPE_URL = 'https://raw.githubusercontent.com/BosRoss/bosssystems.co/main/lovable_builds.json';
   fetch(PIPE_URL + '?t=' + Date.now())
   .then(function(r){ return r.json(); })
   .then(function(data){
+    var prompts = data.template_prompts || {}; data = calm(data); data.template_prompts = prompts;
     var sites = data.sites || [];
     var cs = data.credit_stats || {};
     var budget = data.credits_budget || 200;
@@ -1106,7 +1119,7 @@ function copyReply(postId) {
 
     // Template build buttons for unbuilt niches
     var tprompts = data.template_prompts || {};
-    var unbuilt = Object.keys(tprompts);
+    var unbuilt = Object.keys(tprompts).filter(function(n){return /^[\w &-]+$/.test(n);});
     if(unbuilt.length){
       var bh = '<div style="display:flex;gap:4px;flex-wrap:wrap">';
       unbuilt.forEach(function(n){
@@ -1222,6 +1235,7 @@ function copyReply(postId) {
   fetch(OPS_URL + '?t=' + Date.now())
   .then(function(r){ return r.json(); })
   .then(function(data){
+    data = JSON.parse(JSON.stringify(data).replace(/[<>]/g, ''));
     var le = (data.sections || {}).lead_engine || {};
     var hot = le.hot_leads || [];
     var top = le.top_leads || [];

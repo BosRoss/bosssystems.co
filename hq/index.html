@@ -2006,7 +2006,7 @@ async function loadApps(btn) {
       if (od !== 0) return od;
       return (b.aiScore||0) - (a.aiScore||0);
     });
-    list.innerHTML = apps.map(renderApp).join('');
+    list.innerHTML = apps.map((a, n) => { try { return renderApp(a, n); } catch (e) { return '<div class="app-card">One application could not be shown. Open it in the sheet.</div>'; } }).join('');
     if (btn) btn.textContent = `Refresh (${apps.length} total)`;
   } catch(e) {
     list.innerHTML = `<p style="font-size:12px;color:#e57373;padding:8px 0">Error loading — check n8n + Applications sheet exists</p>`;
@@ -2019,7 +2019,7 @@ function safeApp(o) {
   const m = {'<':'‹','>':'›','"':'”',"'":'’','`':'’','&':'＆','\\':'/','\n':' ','\r':' '};
   return Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, v == null || typeof v === 'number' ? v : String(v).replace(/[<>"'`&\\\n\r]/g, c => m[c])]));
 }
-function renderApp(app) {
+function renderApp(app, row) {
   app = safeApp(app);
   const rec = app.aiRecommendation || 'REVIEW';
   const recStyle = rec === 'ACCEPT'
@@ -2031,7 +2031,7 @@ function renderApp(app) {
   const st = app.status || 'PENDING';
   const stColor = st === 'ACCEPTED' ? '#4caf50' : st === 'DECLINED' ? '#e57373' : st === 'REVIEW' ? '#C9A84C' : '#444';
   const phone = String(app.phone || '').replace(/\D/g,'');
-  const uid = 'app_' + String(app.phone || Math.random()).replace(/\D/g,'');
+  const uid = 'app_' + row;
 
   // Build a suggested message based on recommendation
   const defaultMsg = rec === 'ACCEPT'
@@ -2066,7 +2066,7 @@ function renderApp(app) {
       </div>
       <textarea class="app-msg" id="${uid}_msg" placeholder="Message to send (optional)">${app.bostonMessage || defaultMsg}</textarea>
       <button class="app-submit" onclick="submitDecision('${uid}','${app.phone}','${app.firstName}','${app.lastName}')">Save Decision</button>
-      ${phone ? `<a class="app-sms" href="sms:+1${phone}?body=${encodeURIComponent(defaultMsg)}">Text ${app.firstName} directly →</a>` : ''}
+      ${phone ? `<a class="app-sms" href="sms:+1${phone}?body=${encodeURIComponent(defaultMsg.toWellFormed ? defaultMsg.toWellFormed() : defaultMsg)}">Text ${app.firstName} directly →</a>` : ''}
       <div id="${uid}_result"></div>
     </div>
   </div>

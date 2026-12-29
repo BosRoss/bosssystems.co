@@ -218,7 +218,7 @@ def cmd_link(args):
             })
             _save_log(log)
 
-            pay_page_url = f"https://bosssystems.co/pay.html?product={product_key}&square={requests.utils.quote(url)}"
+            pay_page_url = url  # Square's own link. pay.html no longer takes a link from the web address
             print(f"\n  BOSS pay page: {pay_page_url}")
             print(f"\n  Send this to the client.")
 
@@ -448,7 +448,7 @@ def cmd_partner_link(args):
             })
             _save_partner_log(log)
 
-            pay_page = f"https://bosssystems.co/pay.html?partner={partner_slug}&name={requests.utils.quote(partner_display)}&amount={amount}&label={requests.utils.quote(service)}&square={requests.utils.quote(url)}"
+            pay_page = url  # Square's own link
             print(f"\n  Send to customer: {pay_page}")
             return url
         else:
