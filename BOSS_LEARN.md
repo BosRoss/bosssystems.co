@@ -7,8 +7,8 @@ An AI business innovation company built by Boston Rossall, 17, Tyler TX. BOSS bu
 
 ## Current Numbers
 
-- **MRR:** $50
-- **Clients:** 1 (Wickham Lawn Care, McKinney TX, $50/mo)
+- **MRR:** $0
+- **Clients:** 0
 - **Google Places credit:** ~$290 remaining, expires Aug 7 2026
 - **Retell agents:** 15 (12 with phone numbers)
 - **n8n workflows:** ~34 active

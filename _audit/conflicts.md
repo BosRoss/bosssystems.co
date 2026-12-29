@@ -57,7 +57,7 @@ All conflicts resolved by merging into CLAUDE.md (canonical). KT file archived.
 
 ### 11. Current State
 - **KT:** "CURRENT STATE (as of May 29, 2026)" — entirely stale. Says n8n quota exhausted, 0 paying clients, summer program waiting.
-- **Reality:** Quota reset June 1, Wickham is a paying client ($50/mo), auto-caller on GitHub Actions, systems running.
+- **Reality:** Quota reset June 1, 0 paying clients, auto-caller on GitHub Actions, systems running.
 - **Resolution:** Section deleted. CLAUDE.md has current state inline.
 
 ### 12. Superniche Targeter Schedule

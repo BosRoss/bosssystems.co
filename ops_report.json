@@ -218,7 +218,7 @@
       "recent_failures": []
     },
     "retell": {
-      "total_agents": 15,
+      "total_agents": 14,
       "agents": [
         {
           "name": "BOSS Support",
@@ -239,11 +239,6 @@
           "name": "BOSS Summer Sales Trainer",
           "id": "agent_fc53b0ede05f872cad6872bb86",
           "last_modification": "1781062572"
-        },
-        {
-          "name": "Wickham Lawn Care",
-          "id": "agent_6d02eab9ce7293fc7ef932b2cb",
-          "last_modification": "1781060830"
         },
         {
           "name": "BOSS Autonomous Agent",

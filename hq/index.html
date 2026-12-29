@@ -440,9 +440,7 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:28px 0}
   <p style="font-size:12px;color:#667;line-height:1.6">Texas business law, contracts, partner agreements, minor/guardian rules, liability questions. Knows your exact situation.</p>
 </div>
 <div id="legal-ui">
-  <button class="m-cta" id="legal-btn" onclick="startLegalCall()" style="background:var(--gold);color:#080808;border:none;margin-bottom:0">Talk to Legal Advisor</button>
-  <div id="legal-status" style="display:none;font-size:12px;text-align:center;padding:10px;margin-top:8px;border-radius:2px;letter-spacing:1px;font-weight:700;text-transform:uppercase"></div>
-  <div id="legal-transcript" style="display:none;background:#050505;border:1px solid #1a1a1a;border-radius:2px;padding:12px;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+  <div class="m-note">Voice calls are turned off.</div>
 </div>
 
 <hr>
@@ -1859,130 +1857,7 @@ function closeModal() {
 // Close on escape key
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-// ===== LEGAL ADVISOR =====
-const LEGAL_AGENT_ID = 'agent_1009cb72ba155ed30a2de19eed';
-const RETELL_KEY = 'key_7c54fe6b3ae9be0b27f087f00b02';
-let retellClient = null;
-let legalActive = false;
-let transcriptLines = [];
-
-async function loadRetellSDK() {
-  if (window._retellLoaded) return;
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/retell-client-js-sdk/dist/index.umd.js';
-    s.onload = () => { window._retellLoaded = true; resolve(); };
-    s.onerror = () => {
-      // Fallback: skypack ESM
-      const m = document.createElement('script');
-      m.type = 'module';
-      m.textContent = `import{RetellWebClient}from'https://cdn.skypack.dev/retell-client-js-sdk';window.RetellWebClient=RetellWebClient;window._retellLoaded=true;`;
-      document.head.appendChild(m);
-      setTimeout(resolve, 1500);
-    };
-    document.head.appendChild(s);
-  });
-}
-
-async function startLegalCall() {
-  const btn = document.getElementById('legal-btn');
-  const statusEl = document.getElementById('legal-status');
-  const transcriptEl = document.getElementById('legal-transcript');
-
-  if (legalActive) {
-    if (retellClient) retellClient.stopCall();
-    return;
-  }
-
-  btn.textContent = 'Connecting...';
-  btn.style.opacity = '0.7';
-  btn.disabled = true;
-
-  try {
-    await loadRetellSDK();
-
-    const resp = await fetch('https://api.retellai.com/v2/create-web-call', {
-      method: 'POST',
-      headers: {'Authorization': `Bearer ${RETELL_KEY}`, 'Content-Type': 'application/json'},
-      body: JSON.stringify({agent_id: LEGAL_AGENT_ID})
-    });
-    const data = await resp.json();
-    if (!data.access_token) throw new Error(data.error_message || 'No access token');
-
-    const SDK = window.RetellWebClient;
-    if (!SDK) throw new Error('SDK not loaded — try again');
-
-    retellClient = new SDK();
-
-    retellClient.on('call_started', () => {
-      legalActive = true;
-      btn.textContent = 'End Call';
-      btn.style.background = '#c0392b';
-      btn.style.opacity = '1';
-      btn.disabled = false;
-      statusEl.style.display = 'block';
-      statusEl.style.color = '#4caf50';
-      statusEl.textContent = 'Connected';
-      transcriptLines = [];
-      transcriptEl.innerHTML = '';
-      transcriptEl.style.display = 'block';
-    });
-
-    retellClient.on('call_ended', () => {
-      legalActive = false;
-      retellClient = null;
-      btn.textContent = 'Talk to Legal Advisor';
-      btn.style.background = 'var(--gold)';
-      btn.style.color = '#080808';
-      btn.style.opacity = '1';
-      btn.disabled = false;
-      statusEl.style.color = '#555';
-      statusEl.textContent = 'Call ended';
-      setTimeout(() => { statusEl.style.display = 'none'; }, 3000);
-    });
-
-    retellClient.on('agent_start_talking', () => {
-      statusEl.style.color = '#C9A84C';
-      statusEl.textContent = 'Advisor speaking...';
-    });
-
-    retellClient.on('agent_stop_talking', () => {
-      statusEl.style.color = '#4caf50';
-      statusEl.textContent = 'Your turn';
-    });
-
-    retellClient.on('update', (update) => {
-      if (update.transcript && update.transcript.length) {
-        const lines = update.transcript.map(t =>
-          `<div style="margin-bottom:8px"><span style="font-size:9px;letter-spacing:1px;text-transform:uppercase;color:${t.role==='agent'?'#C9A84C':'#4caf50'};font-weight:700">${t.role==='agent'?'ADVISOR':'YOU'}</span><div style="font-size:12px;color:#888;line-height:1.5;margin-top:2px">${t.content}</div></div>`
-        ).join('');
-        transcriptEl.innerHTML = lines;
-        transcriptEl.scrollTop = transcriptEl.scrollHeight;
-      }
-    });
-
-    retellClient.on('error', (err) => {
-      statusEl.style.color = '#e57373';
-      statusEl.textContent = 'Error: ' + (err.message || 'Connection failed');
-      btn.textContent = 'Talk to Legal Advisor';
-      btn.style.background = 'var(--gold)';
-      btn.style.opacity = '1';
-      btn.disabled = false;
-      legalActive = false;
-    });
-
-    await retellClient.startCall({accessToken: data.access_token});
-
-  } catch(e) {
-    btn.textContent = 'Talk to Legal Advisor';
-    btn.style.background = 'var(--gold)';
-    btn.style.opacity = '1';
-    btn.disabled = false;
-    statusEl.style.display = 'block';
-    statusEl.style.color = '#e57373';
-    statusEl.textContent = 'Error: ' + e.message;
-  }
-}
+// Voice calls were turned off on December 29, 2026. No Retell key or outside call script is on this page.
 
 // ===== PARTNER APPLICATIONS =====
 
@@ -2132,97 +2007,8 @@ async function submitDecision(uid, phone, firstName, lastName) {
   }
 }
 
-// ===== SALES TRAINER =====
-const TRAINER_AGENT = 'agent_fc53b0ede05f872cad6872bb86';
-const TRAINER_KEY = 'key_7c54fe6b3ae9be0b27f087f00b02';
-let trainerClient = null;
-let trainerActive = false;
-
-function selectPersona(modalId, key) {
-  document.querySelectorAll('[id^="persona-' + modalId + '-"]').forEach(b => b.classList.remove('sel'));
-  const btn = document.getElementById('persona-' + modalId + '-' + key);
-  if(btn) btn.classList.add('sel');
-  const container = document.getElementById('trainer-box-' + modalId);
-  if(container) container.dataset.selected = key;
-  const startBtn = document.getElementById('trainer-start-' + modalId);
-  if(startBtn){ startBtn.disabled = false; startBtn.style.opacity='1'; startBtn.style.cursor='pointer'; }
-}
-
-async function startSalesTrainer(modalId) {
-  if(trainerActive) { endSalesTrainer(modalId); return; }
-  const box = document.getElementById('trainer-box-' + modalId);
-  const selectedKey = box?.dataset.selected;
-  if(!selectedKey) return;
-  const btn = document.getElementById('persona-' + modalId + '-' + selectedKey);
-  const personaName = btn?.dataset.pname || selectedKey;
-  const personaDesc = btn?.dataset.pdesc || '';
-  const businessType = box?.dataset.biz || '';
-  const startBtn = document.getElementById('trainer-start-' + modalId);
-  const statusEl = document.getElementById('trainer-status-' + modalId);
-
-  startBtn.disabled = true; startBtn.textContent = 'Connecting...';
-  statusEl.style.display = 'block'; statusEl.style.color = 'var(--gold)'; statusEl.textContent = 'Starting call...';
-
-  try {
-    const resp = await fetch('https://api.retellai.com/v2/create-web-call', {
-      method:'POST',
-      headers:{'Authorization':'Bearer ' + TRAINER_KEY,'Content-Type':'application/json'},
-      body: JSON.stringify({
-        agent_id: TRAINER_AGENT,
-        retell_llm_dynamic_variables: {
-          persona_name: personaName,
-          persona_description: personaDesc,
-          business_type: businessType
-        }
-      })
-    });
-    const data = await resp.json();
-    if(!data.access_token) throw new Error(data.message || 'No token');
-    loadRetellSDK(function(){
-      trainerClient = new RetellWebClient();
-      trainerActive = true;
-      trainerClient.on('call_started', () => {
-        statusEl.style.color = '#4caf50'; statusEl.textContent = 'LIVE — ' + personaName;
-        startBtn.textContent = 'End Call'; startBtn.disabled = false; startBtn.style.opacity='1';
-      });
-      trainerClient.on('call_ended', () => {
-        statusEl.style.color = '#555'; statusEl.textContent = 'Call ended';
-        startBtn.textContent = 'Start Practice Call'; startBtn.disabled = false; startBtn.style.opacity='1';
-        trainerActive = false; trainerClient = null;
-      });
-      trainerClient.on('error', err => {
-        statusEl.style.color = '#e57373'; statusEl.textContent = 'Error: ' + (err.message||'failed');
-        startBtn.textContent = 'Start Practice Call'; startBtn.disabled = false; startBtn.style.opacity='1';
-        trainerActive = false; trainerClient = null;
-      });
-      trainerClient.startCall({accessToken: data.access_token});
-    });
-  } catch(e) {
-    statusEl.style.color = '#e57373'; statusEl.textContent = 'Error: ' + e.message;
-    startBtn.textContent = 'Start Practice Call'; startBtn.disabled = false; startBtn.style.opacity='1';
-  }
-}
-
-function endSalesTrainer(modalId) {
-  if(trainerClient){ try{ trainerClient.stopCall(); }catch(e){} }
-  trainerActive = false; trainerClient = null;
-}
-
-function buildTrainer(modalId, businessType, personas) {
-  const btns = personas.map(p =>
-    '<button id="persona-' + modalId + '-' + p.key + '" class="persona-btn"' +
-    ' data-pname="' + p.name.replace(/"/g,'&quot;') + '"' +
-    ' data-pdesc="' + p.desc.replace(/"/g,'&quot;') + '"' +
-    ' onclick="selectPersona(\'' + modalId + '\',\'' + p.key + '\')">' + p.label + '</button>'
-  ).join('');
-  return '<div class="m-section" style="margin-top:4px;border-top:1px solid #1a1a1a;padding-top:20px">' +
-    '<div class="m-label">Sales Trainer</div>' +
-    '<div class="m-note" style="margin-bottom:12px">Pick a customer type. The AI plays that person in real time — you practice your pitch cold.</div>' +
-    '<div id="trainer-box-' + modalId + '" data-biz="' + businessType + '" data-selected="" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">' + btns + '</div>' +
-    '<button id="trainer-start-' + modalId + '" disabled onclick="startSalesTrainer(\'' + modalId + '\')" style="width:100%;background:#1a1200;border:1px solid #3a3000;color:var(--gold);padding:12px;font-weight:900;font-size:13px;letter-spacing:1px;text-transform:uppercase;border-radius:2px;opacity:.5;cursor:not-allowed">Start Practice Call</button>' +
-    '<div id="trainer-status-' + modalId + '" style="display:none;font-size:11px;text-align:center;padding:8px;margin-top:6px;border-radius:2px;letter-spacing:1px;font-weight:700;text-transform:uppercase"></div>' +
-    '</div>';
-}
+// The practice caller ran on Retell, which is turned off
+function buildTrainer() { return ''; }
 
 // Clock
 function tick() {

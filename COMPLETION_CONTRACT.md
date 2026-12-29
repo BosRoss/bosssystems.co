@@ -11,7 +11,7 @@
 | CALL_TODAY.md exists with warm leads | Created: 12 leads, 6 named + 6 unnamed, personalized openers | PASS |
 | ORACLE workflow fixed | 7wFm6CQB3VtoiRb6: Google Sheets schema added (4 columns), confirmed active via n8n API | PASS |
 | CLAUDE.md has LAST VERIFIED date | Line 5: "LAST VERIFIED AGAINST LIVE SYSTEMS: 2026-07-03" | PASS |
-| CLAUDE.md has correct MRR/client | Lines 6-8: 1 client (Wickham), $50 MRR, $289.76 Places credit | PASS |
+| CLAUDE.md has correct MRR/client | Lines 6-8: 0 clients, $0 MRR, $289.76 Places credit | PASS |
 | PARTNER_AGREEMENT.md cleaned | "No lawyer needed" removed, terms.html pointer added, personal cell → 903-522-4459 | PASS |
 | Places API spend verified | $10.24 spent, $289.76 remaining, 3.4% used, 34 days until expiry | PASS |
 | cost_tracker.py exists and ran | 139 lines, first entry written 2026-07-03T13:04:24 CT to cost_log.json + boss_state.json | PASS |
@@ -23,7 +23,7 @@
 | Check | Evidence | Status |
 |-------|----------|--------|
 | boss_state.json has costs key | Written by cost_tracker.py: google_places spend, credit remaining, daily cost | PASS |
-| boss_state.json has sales_activity key | Written by ops_report.py: MRR $50, 1 client, 200 pipeline leads, 50 calls/24h | PASS |
+| boss_state.json has sales_activity key | Written by ops_report.py: MRR $0, 0 clients, 200 pipeline leads, 50 calls/24h | PASS |
 | atlas.py writes market_intelligence | Added at line 5023: writes heat_score, demand_signals, top_opportunities after each scan | PASS |
 | prospect_scorer.py reads demand signals | Added at line 254: +6 score boost for ATLAS_DEMAND matching niche/area from boss_state.json | PASS |
 | agent_daemon.py has permissions map | Added PERMISSIONS dict: 9 allowed, 5 requires_approval, 6 denied actions | PASS |
@@ -58,7 +58,7 @@
 | Check | Evidence | Status |
 |-------|----------|--------|
 | Website grep for banned words | 0 marketing violations (all hits were descriptive/technical/geopolitical) | PASS |
-| 5 key Retell agents checked | Outbound Sales, Follow-Up, BOSS Support, Mystery Caller, Wickham — all clean | PASS |
+| 4 key Retell agents checked | Outbound Sales, Follow-Up, BOSS Support, Mystery Caller — all clean | PASS |
 | All 15 agents checked for Wait. | 2 hits are "Never say Wait." enforcement instructions — correct usage | PASS |
 | All 15 agents checked for 903-714 | 0 personal cell exposure across all agents | PASS |
 | Caller rules verified | AI disclosure, no 903/430, no Louisiana, business line on pages | PASS |
@@ -107,6 +107,6 @@ Active systems: ATLAS (2hr), Auto Caller (GitHub Actions 10am/2pm),
                 Lead Engine, Ops Report (10:30am/4pm)
 
 Pipeline: 200+ leads, 19 SUPERNICHE, 63 HOT, 118 WARM
-Revenue: $50 MRR (Wickham), $0 pipeline conversion yet
+Revenue: $0 MRR, $0 pipeline conversion yet
 Budget: $289.76 Places credit remaining (34 days to expiry)
 ```

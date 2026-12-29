@@ -149,7 +149,7 @@ The contractor opens the audio. He is listening with every fiber of his being. T
 
 1. **Does it sound like a robot?** His number one fear. If the voice is flat, mechanical, or stilted, his stomach drops. He paid $250 for a robot. He is humiliated. He imagines his customers hearing this thing and thinking he's cheap or stupid. His finger hovers over the text thread to type "This isn't going to work."
 
-2. **Does it say the right business name?** If it says "Thanks for calling Wickham Lawn Care" when his business is "Wickham's Lawn Care" (with the possessive), that tiny error is magnified by 100x. His business name is his identity. Getting it wrong — even by one letter, one apostrophe — signals that nobody cared enough to get it right.
+2. **Does it say the right business name?** If it says "Thanks for calling Smith Lawn Care" when his business is "Smith's Lawn Care" (with the possessive), that tiny error is magnified by 100x. His business name is his identity. Getting it wrong — even by one letter, one apostrophe — signals that nobody cared enough to get it right.
 
 3. **Does it handle the customer naturally?** He is comparing this call to what his wife or office manager would do. Not to an AI benchmark — to the human he knows. If the AI says "I'd be happy to help you schedule a service appointment" and it sounds like a real person saying it, something clicks in his chest. A warm feeling. Relief. "This actually works."
 

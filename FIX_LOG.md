@@ -141,7 +141,7 @@ boss_command.py pitch status
 
 **1b) ORACLE workflow (7wFm6CQB3VtoiRb6)** — Fixed Google Sheets schema error. `columns.schema` was `[]` with `mappingMode: "defineBelow"`. Added 4-column schema (Timestamp, Agent, Action, Status). Confirmed active via API.
 
-**1c) CLAUDE.md** — Added "LAST VERIFIED AGAINST LIVE SYSTEMS: 2026-07-03", active clients (1 — Wickham), MRR ($50), Places credit ($289.76). Updated Goals line to reflect current state.
+**1c) CLAUDE.md** — Added "LAST VERIFIED AGAINST LIVE SYSTEMS: 2026-07-03", active clients (0), MRR ($0), Places credit ($289.76). Updated Goals line to reflect current state.
 
 **1d) PARTNER_AGREEMENT.md** — Removed "No lawyer needed" (line 2), added terms.html legal pointer. Replaced personal cell 903-714-6162 with business line 903-522-4459 (line 88).
 

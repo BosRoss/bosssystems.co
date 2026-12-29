@@ -615,7 +615,7 @@ And "this person" is a 17-year-old.
 
 **The trust gap at $6K is the widest in the entire product line.** The credibility-warmth matrix (Fiske et al. 2002) creates a specific challenge: Boston's warmth is high (genuine, not salesy, relatable). His competence is demonstrable (the demo works, the technology is real). But at $6K, a third variable enters: **track record**. The contractor is not just asking "can you build this?" He is asking "have you built this for someone like me before, and did it work?"
 
-With one client (Wickham Lawn Care), the track record is thin. One success is not a pattern. It is an anecdote. The contractor's brain knows the difference.
+There is no paying client yet, so there is no track record to point to. Say that plainly if asked. The live demo is the proof.
 
 ## What Closes at $5,997
 
@@ -625,7 +625,7 @@ A single demo is insufficient. At $6K, the contractor needs to see MULTIPLE demo
 
 - Call the AI phone system. Hear it answer. Ask it questions about a business. Watch it handle a complex scenario (emergency call, after-hours, "I need to speak to the owner").
 - Show the CRM automation live. Add a fake lead. Watch the follow-up trigger. See the appointment confirmation text.
-- Show the dashboard. Real data, real calls, real numbers from Wickham or from his own mystery shop.
+- Show the dashboard. Real data, real calls, real numbers from his own mystery shop.
 - Walk through the specific automations for HIS business. Not generic. HIS services, HIS pricing, HIS scheduling needs.
 
 Each demonstration adds a layer of competence proof that reduces the trust gap by approximately 10-15%. Four demonstrations = 40-60% gap closure. The remaining gap requires social proof and risk reversal.
@@ -646,9 +646,9 @@ Phased delivery addresses the "what if I pay $6K and nothing happens?" fear. It 
 
 **4. The reference call.**
 
-"Want to talk to the owner of a business I built this for? I'll connect you with Wickham Lawn Care. Ask them anything."
+Not available yet. There is no client to refer to, so never offer a reference call or imply that one exists. Add this step only once a real client agrees to take calls.
 
-At $6K, talking to a real human who has experienced the product is transformative. The trust transfer (Stewart 2003) from a satisfied client is the single fastest way to close the credibility gap. One 5-minute phone call with Wickham's owner does more than 5 hours of demos.
+At $6K, talking to a real human who has experienced the product is transformative. The trust transfer (Stewart 2003) from a satisfied client is the single fastest way to close the credibility gap.
 
 ## The Age Barrier
 
@@ -662,7 +662,7 @@ The age barrier is highest at $5,997. At $50/month, the contractor thinks "a kid
 
 3. **The build-before-charge approach.** "I'll build Phase 1 before you pay anything. If the AI doesn't answer your phone better than voicemail, you owe me nothing." This eliminates the "giving money to a teenager" fear by removing the money-first dynamic.
 
-4. **The existing client reference.** Wickham Lawn Care is a real business with a real phone number. A live reference call demolishes the age objection because the proof is human, not digital.
+4. **A client reference (not available yet).** Use only when a real client has agreed to it.
 
 5. **The contrast with alternatives.** "The company that does what I do for big businesses charges $1,000-$3,000 a MONTH. They only work with shops doing $3M+. I work with shops your size for a fraction of that because I'm building my reputation, not padding a board deck."
 
@@ -674,7 +674,7 @@ The emotional arc of a $6K decision follows a predictable pattern:
 
 **Stage 2: Rational evaluation.** System 2 engages. "What does it include? What's the ROI? How long until it pays for itself?" If the answers are credible, the insula signal weakens. It does not disappear. But System 2 begins to override it with evidence.
 
-**Stage 3: Social calibration.** "Who else has done this? Do they think it was worth it?" The contractor looks for external validation of his tentative interest. He talks to his wife, his buddy, potentially the Wickham reference. Each positive signal reduces resistance.
+**Stage 3: Social calibration.** "Who else has done this? Do they think it was worth it?" The contractor looks for external validation of his tentative interest. He talks to his wife, his buddy. Each positive signal reduces resistance.
 
 **Stage 4: Risk assessment.** "What happens if it doesn't work?" The guarantee answers this. Phased payment answers this. The demo answers this. Each risk-reduction mechanism moves the contractor closer.
 

@@ -34,7 +34,6 @@ All instances are descriptive/technical usage, not buzzword marketing.
 | Follow-Up Caller | No | No | No | No | CLEAN |
 | BOSS Support | No | No | Yes (founder ID) | No | OK (support agent, not outbound) |
 | Mystery Caller | No | No | No | No | CLEAN |
-| Wickham Lawn Care | No | No | No | No | CLEAN |
 | Boston Agent | "Never say Wait." | No | N/A (internal) | No | CLEAN (rule enforcement) |
 | Claude Advisor | "Never say Wait." | No | N/A (internal) | No | CLEAN (rule enforcement) |
 

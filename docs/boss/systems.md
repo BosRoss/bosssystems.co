@@ -90,7 +90,6 @@
 | Follow-Up Caller | (903) 560-2317 | agent_d1f1604b4cf25a35060e918fc9 |
 | Built by BOSS Sales Caller | (903) 492-0198 | agent_10c6519858eebc75047ee7ab8f |
 | Mystery Caller | (903) 601-8008 | agent_1b02f73e8688ccb05043f2d724 |
-| Wickham Lawn Care | (972) 314-5057 | agent_6d02eab9ce7293fc7ef932b2cb |
 | BOSS Support (24/7 business line) | (903) 522-4459 | agent_2ccbf93129f1b5d505c3669d41 |
 | BOSS Junk Removal (demo only) | — | agent_59905e10f9d2ab2b6a77f66a4a |
 | Summer Sales Trainer | — | agent_fc53b0ede05f872cad6872bb86 |

@@ -6,7 +6,7 @@ and sends it to Boston via ntfy (who forwards to the client).
 
 Usage:
     python3 client_weekly_summary.py              # Generate all client summaries
-    python3 client_weekly_summary.py --client wickham  # Single client
+    python3 client_weekly_summary.py --client client_key  # Single client
     python3 client_weekly_summary.py --dry-run     # Preview without sending
 
 Designed to run Monday mornings via LaunchAgent or cron.
@@ -20,17 +20,7 @@ from urllib.error import URLError
 RETELL_KEY = os.environ.get("RETELL_KEY", "")
 NTFY_CHANNEL = os.environ.get("NTFY_CHANNEL", "bossai-bostonrossall-alerts")
 
-CLIENTS = {
-    "wickham": {
-        "name": "Wickham Lawn Care",
-        "agent_id": "agent_6d02eab9ce7293fc7ef932b2cb",
-        "phone": "(972) 314-5057",
-        "avg_ticket": 65,
-        "owner": "Wickham",
-        "monthly_fee": 50,
-        "start_date": "2026-06-08",
-    },
-}
+CLIENTS = {}  # no paying clients yet. Each entry: name, agent_id, phone, avg_ticket, owner, monthly_fee, start_date
 
 def client_tenure_days(client):
     sd = client.get("start_date")
