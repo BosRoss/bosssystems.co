@@ -637,26 +637,28 @@ async function submitForm() {
   btn.disabled = true;
   btn.textContent = 'Sending...';
 
+  let sent = false;
   try {
-    await fetch('https://jamross.app.n8n.cloud/webhook/client-onboard', {
+    const r = await fetch('https://jamross.app.n8n.cloud/webhook/client-onboard', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-  } catch (e) {
-    // Webhook may not be set up yet — still show success
-  }
+    sent = r.ok;
+  } catch (e) {}
 
-  // Also send ntfy alert
+  // Alert only. The topic is public, so no customer details go in it
   try {
     await fetch('https://ntfy.sh/bossai-bostonrossall-alerts', {
       method: 'POST',
-      headers: { 'Title': 'NEW CLIENT ONBOARD: ' + data.business_name, 'Priority': '5', 'Tags': 'money_with_wings' },
-      body: data.owner_name + ' (' + data.business_type + ') in ' + data.location + '\nPhone: ' + data.phone + '\nEmail: ' + data.email + '\nProceeds: ' + data.proceed
+      headers: { 'Title': 'New client onboarding form', 'Priority': '5', 'Tags': 'money_with_wings' },
+      body: sent ? 'A new onboarding form came in. Open the onboarding sheet for the details.' : 'An onboarding form FAILED to save. The customer was asked to call.'
     });
   } catch (e) {}
 
-  const msg = data.proceed === 'guided'
+  const msg = !sent
+    ? "Your answers did not reach us. Please call 903-522-4459 and we will finish this with you."
+    : data.proceed === 'guided'
     ? "We'll reach out within 24 hours to walk you through everything and answer any questions. Your custom AI will be ready within 72 hours of that call."
     : "Your custom AI is being built right now. You'll hear from us within 72 hours to test it out before anything goes live. Nothing changes on your end until you say go.";
   document.getElementById('successMsg').textContent = msg;

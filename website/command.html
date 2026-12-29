@@ -709,7 +709,7 @@ document.getElementById('retell-list').innerHTML = RETELL.map(function(r) {
   });
 })();
 
-function esc(s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 function renderPending(apps) {
   var container = document.getElementById('pending-list');
@@ -726,8 +726,8 @@ function renderPending(apps) {
     var time = a.timestamp ? new Date(a.timestamp).toLocaleDateString('en-US', {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '';
     return '<div class="app-card">' +
       '<div class="app-name">' + esc(name || '(unnamed)') + '<span class="app-status new">PENDING</span></div>' +
-      '<div class="app-meta"><span>' + esc(a.business || '?') + '</span> &middot; ' + esc(a.cityState || '?') + ' &middot; Age ' + (a.age || '?') + ' &middot; ' + esc(a.hoursPerWeek || '?') + ' hrs/wk</div>' +
-      '<div class="app-ai">AI: <span class="score">' + (a.aiScore || 0) + '/10</span> &middot; <span class="rec ' + recCls + '">' + (a.aiRecommendation || 'REVIEW') + '</span>' +
+      '<div class="app-meta"><span>' + esc(a.business || '?') + '</span> &middot; ' + esc(a.cityState || '?') + ' &middot; Age ' + esc(a.age || '?') + ' &middot; ' + esc(a.hoursPerWeek || '?') + ' hrs/wk</div>' +
+      '<div class="app-ai">AI: <span class="score">' + esc(a.aiScore || 0) + '/10</span> &middot; <span class="rec ' + recCls + '">' + esc(a.aiRecommendation || 'REVIEW') + '</span>' +
         (a.aiReasoning ? ' &middot; ' + esc(a.aiReasoning).substring(0,100) : '') + '</div>' +
       (a.whyBusiness ? '<div class="app-note">"' + esc(a.whyBusiness).substring(0,120) + '"</div>' : '') +
       '<div class="app-time">' + esc(time) + (a.phone ? ' &middot; ' + esc(a.phone) : '') + (a.email ? ' &middot; ' + esc(a.email) : '') + '</div>' +
@@ -794,7 +794,7 @@ function renderPartners(partners) {
       var done = pData[key];
       var cls = done ? 'color:var(--green)' : 'color:var(--dim)';
       var icon = done ? '✓' : '○';
-      return '<span style="'+cls+';font-size:11px;cursor:pointer;margin-right:10px" onclick="togglePartnerCheck(\''+esc(name).replace(/'/g,"\\'")+'\',\''+key+'\')">' + icon + ' ' + label + '</span>';
+      return '<span style="'+cls+';font-size:11px;cursor:pointer;margin-right:10px" onclick="togglePartnerCheck(\''+esc(name).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\',\''+key+'\')">' + icon + ' ' + label + '</span>';
     };
 
     return '<div class="partner-card">' +
@@ -805,7 +805,7 @@ function renderPartners(partners) {
       '<div class="partner-detail">' +
         (a.phone ? 'Phone: <span>' + esc(a.phone) + '</span><br>' : '') +
         (a.email ? 'Email: <span>' + esc(a.email) + '</span><br>' : '') +
-        'Age: <span>' + (a.age || '?') + '</span> &middot; ' +
+        'Age: <span>' + esc(a.age || '?') + '</span> &middot; ' +
         (a.hoursPerWeek ? esc(a.hoursPerWeek) + ' hrs/wk &middot; ' : '') +
         (a.experience ? 'Exp: <span>' + esc(a.experience) + '</span> &middot; ' : '') +
         (a.transportation ? esc(a.transportation) : '') +
@@ -827,10 +827,10 @@ function renderPartners(partners) {
         '<span style="color:var(--dim)">Weeks: <span style="color:var(--text)">' + pRev.weeks + '</span></span>' +
       '</div>' +
       '<div class="app-time" style="margin-top:8px">Applied: ' + esc(time) + (decided ? ' &middot; Approved: ' + esc(decided) : '') +
-        ' &middot; AI Score: ' + (a.aiScore || '?') + '/10</div>' +
+        ' &middot; AI Score: ' + esc(a.aiScore || '?') + '/10</div>' +
       '<div style="display:flex;gap:6px;margin-top:8px">' +
-        '<button class="build-btn" style="flex:1" onclick="buildPartner(this,\'' + esc(name).replace(/'/g,"\\'") + '\',\'' + esc(biz).replace(/'/g,"\\'") + '\',\'' + esc(city).replace(/'/g,"\\'") + '\')">BUILD AI STACK</button>' +
-        '<button class="build-btn" style="flex:1;background:var(--green);color:#000" onclick="sendPackage(\'' + esc(name).replace(/'/g,"\\'") + '\',\'' + esc(a.phone||'').replace(/'/g,"\\'") + '\')">SEND PACKAGE</button>' +
+        '<button class="build-btn" style="flex:1" onclick="buildPartner(this,\'' + esc(name).replace(/\\/g,"\\\\").replace(/'/g,"\\'") + '\',\'' + esc(biz).replace(/\\/g,"\\\\").replace(/'/g,"\\'") + '\',\'' + esc(city).replace(/\\/g,"\\\\").replace(/'/g,"\\'") + '\')">BUILD AI STACK</button>' +
+        '<button class="build-btn" style="flex:1;background:var(--green);color:#000" onclick="sendPackage(\'' + esc(name).replace(/\\/g,"\\\\").replace(/'/g,"\\'") + '\',\'' + esc(a.phone||'').replace(/\\/g,"\\\\").replace(/'/g,"\\'") + '\')">SEND PACKAGE</button>' +
       '</div>' +
     '</div>';
   }).join('');

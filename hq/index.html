@@ -2014,7 +2014,13 @@ async function loadApps(btn) {
   }
 }
 
+// Applicants type these fields, so anything that could act as code is swapped for a harmless look-alike
+function safeApp(o) {
+  const m = {'<':'‹','>':'›','"':'”',"'":'’','`':'’','&':'＆','\\':'/','\n':' ','\r':' '};
+  return Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, v == null || typeof v === 'number' ? v : String(v).replace(/[<>"'`&\\\n\r]/g, c => m[c])]));
+}
 function renderApp(app) {
+  app = safeApp(app);
   const rec = app.aiRecommendation || 'REVIEW';
   const recStyle = rec === 'ACCEPT'
     ? 'background:#0a1a0a;color:#4caf50;border:1px solid #2a5a2a'
@@ -2024,8 +2030,8 @@ function renderApp(app) {
 
   const st = app.status || 'PENDING';
   const stColor = st === 'ACCEPTED' ? '#4caf50' : st === 'DECLINED' ? '#e57373' : st === 'REVIEW' ? '#C9A84C' : '#444';
-  const phone = (app.phone || '').replace(/\D/g,'');
-  const uid = 'app_' + (app.phone || Math.random()).replace(/\D/g,'');
+  const phone = String(app.phone || '').replace(/\D/g,'');
+  const uid = 'app_' + String(app.phone || Math.random()).replace(/\D/g,'');
 
   // Build a suggested message based on recommendation
   const defaultMsg = rec === 'ACCEPT'

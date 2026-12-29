@@ -480,7 +480,7 @@ var MAP = {
       title: "Reddit Engagement Engine",
       subtitle: "Persona for organic engagement. Scans subreddits, drafts helpful replies.",
       you: [
-        {t:"Ryan Walsh persona", d:"Full identity: PFP at engage/ryan_walsh_pfp.png, burner Gmail, Reddit setup steps. Anti-detection: no links in first posts, natural commenting, subreddit cool-downs. <span class='badge local'>BUILT</span>"},
+        {t:"Ryan Walsh persona", d:"Stopped on purpose. No made-up people."},
         {t:"Scanner", d:"Runs 8:30am/5pm CT via LaunchAgent. Scans r/smallbusiness, r/freelance, r/entrepreneur, r/HVAC, r/Plumbing and 40+ other subs. AI drafts replies. ENGAGE tab in command.html. <span class='badge live'>SCANNING</span>"},
         {t:"Posting Status", d:"Scanner finds opportunities daily (17 in last report). Reddit account needs manual creation. No replies posted yet. <span class='badge off'>ACCOUNT NOT CREATED</span>"},
       ],
@@ -496,7 +496,7 @@ var MAP = {
         {t:"No TikTok Videos", d:"Images get 10% of video reach on TikTok. Boston needs to film short clips. Reel scripts are ready. <span class='badge off'>BLOCKER</span>"},
         {t:"No PO Box", d:"CAN-SPAM requires physical address for marketing emails. SMTP/DKIM/SPF/DMARC all live (Brevo), but PO Box still needed for compliance. <span class='badge off'>BLOCKER</span>"},
         {t:"No Buffer API Key", d:"Social machine cannot auto-post without Buffer connected. <span class='badge off'>BLOCKER</span>"},
-        {t:"No Reddit Account (Ryan Walsh)", d:"Scanner works, drafts ready, but the Reddit account needs manual creation with the burner Gmail. <span class='badge off'>BLOCKER</span>"},
+        {t:"No Reddit Account (Ryan Walsh)", d:"Stopped on purpose. No made-up people."},
         {t:"0 Partners for BPP Content", d:"Partner spotlight posts (Wednesday), peer proof texts, and referral asks all need at least one active partner producing real results. Without real proof, BPP marketing is theoretical. <span class='badge planned'>WAITING</span>"},
         {t:"0 Clients for BOSS Content", d:"Case studies, before/after demos, real ROI numbers — all need at least one client. Wickham ($50/mo) is too small for compelling content. Need a $1,497+ Build client. <span class='badge planned'>WAITING</span>"},
       ],
@@ -508,7 +508,7 @@ var MAP = {
       you: [
         {t:"1. Create Instagram business account", d:"Follow setup guide in marketing/instagram_setup.md. Bio, profile pic, highlights. Then start posting the content calendar Day 1. This unblocks both audiences on Instagram."},
         {t:"2. Film first 3 reels", d:"Scripts are in marketing/reels_scripts.md. Film Reel #1 ('I called a Tyler TX HVAC business at 2am'), #2 ('What your business sounds like at midnight'), #3 (demo call). Cross-post to TikTok. This activates both primary content channels."},
-        {t:"3. Create Ryan Walsh Reddit account", d:"Follow steps in memory file ryan_walsh_setup.md. Burner Gmail, PFP ready. Start with karma-building comments for 2 weeks before any BOSS-adjacent content. Free, zero risk."},
+        {t:"3. Stopped: Ryan Walsh account", d:"No made-up people. Post only from a real BOSS Systems account."},
         {t:"4. Connect Buffer to social machine", d:"Get Buffer API key. Link Instagram + Facebook. Run python3 boss_command.py social to start AI-generated posts alongside manual reels."},
         {t:"5. Send first postcards", d:"Use action.html templates. Print 20 postcards for East Texas HVAC/plumber businesses. Mystery call them first, then send postcards offering free phone audit. This is the highest-converting warm lead path."},
         {t:"6. Land first real client", d:"Everything above feeds this. One paying Build client ($1,497+) unlocks case study content, real ROI numbers, and proof for both audiences. In-person demos in East Texas are the fastest path."},
@@ -644,17 +644,9 @@ var MAP = {
       them: []
     },
     "Ryan Walsh Reddit": {
-      title: "Create Ryan Walsh Reddit Account — 5 minutes",
-      subtitle: "Scanner already finds 17+ opportunities/day. Account creation is the only blocker.",
-      you: [
-        {t:"Step 1: Burner Gmail", d:"Create ryanwalsh.work@gmail.com (or rwalshbiz@gmail.com). Birthday: Jan 15, 1994. Use phone cellular data, NOT home WiFi."},
-        {t:"Step 2: Create Reddit", d:"Go to reddit.com → Sign up with the burner Gmail → Pick username:"+mkcp("walsh_ry")+"Alternatives if taken: ryanww90, rwalsh__"},
-        {t:"Step 3: Paste bio", d:""+mkcp("Grew up around trades — family's in HVAC and plumbing. I help friends figure out their business stuff sometimes. Not an expert, just been around it.")},
-        {t:"Step 4: Join subreddits", d:"Join these (click each one):<br>r/smallbusiness, r/Entrepreneur, r/sweatystartup, r/HVAC, r/Plumbing, r/HomeImprovement, r/personalfinance, r/sidehustle, r/freelance, r/AskReddit, r/sports, r/todayilearned, r/mildlyinteresting"},
-        {t:"Step 5: Profile pic", d:"Upload ryan_walsh_pfp.png from atlas_data/engage/ folder. Same photo for Reddit and Facebook later."},
-        {t:"Step 6: 10-day karma build", d:"Days 1-10: comment normally on r/AskReddit, r/sports, r/todayilearned. 2-3 comments/day. No BOSS mentions. Build karma to 50+ before anything business-related."},
-        {t:"Step 7: Start daily workflow", d:"After 10 days: Dashboard → ENGAGE tab → see AI-drafted replies → open Ryan Walsh browser → paste → post. Max 2 replies/day, BOSS mention max 1-in-5 posts."},
-      ],
+      title: "Stopped: no made-up people",
+      subtitle: "Talking up the business as an invented person is deceptive, so this plan is off.",
+      you: [{t:"Step 1: Close it", d:"If this account exists, stop using it and close it."},{t:"Step 2: Use a real, named account", d:"Post as BOSS Systems and say you work there. Follow each community's promotion rules."}],
       them: []
     },
     "Buffer Setup": {
@@ -695,15 +687,9 @@ var MAP = {
       them: []
     },
     "Facebook Ryan Walsh": {
-      title: "Create Ryan Walsh Facebook — 10 minutes",
-      subtitle: "Second platform for the engagement persona. Do this after Reddit is running.",
-      you: [
-        {t:"Step 1: Create account", d:"Use the same burner Gmail (ryanwalsh.work@gmail.com). Use phone cellular data. Upload same PFP from atlas_data/engage/ryan_walsh_pfp.png."},
-        {t:"Step 2: Fill profile", d:""+mkcp("Name: Ryan Walsh\nLocation: Columbus, OH\nWork: Self-employed\nBio: Grew up in a trades family. Spend most of my time helping small businesses figure things out.")},
-        {t:"Step 3: Join groups", d:"Search and join: small business owner groups, HVAC contractor groups, plumber groups, general contractor groups. Do NOT join any Texas-specific groups."},
-        {t:"Step 4: 7-day warmup", d:"Days 1-3: Like posts in groups. Days 4-5: Comment on posts (helpful, short). Days 6-7: Ask a question in a group. No BOSS mentions for 7 days."},
-        {t:"Step 5: Start helpful posts", d:"After warmup: answer questions about missed calls, phone systems, running a small business. Natural language. BOSS mention max 1-in-5 posts. If called out — delete and move on."},
-      ],
+      title: "Stopped: no made-up people",
+      subtitle: "Talking up the business as an invented person is deceptive, so this plan is off.",
+      you: [{t:"Step 1: Close it", d:"If this account exists, stop using it and close it."},{t:"Step 2: Use a real, named account", d:"Post as BOSS Systems and say you work there. Follow each community's promotion rules."}],
       them: []
     },
   },
@@ -729,7 +715,7 @@ var MAP = {
         {t:"Social machine never activated", d:"0 posts, 0 bandit data. Needs Buffer API key. Built June 5, never used."},
         {t:"Social analytics manual", d:"Buffer API is posting-only. Need Meta Graph API for automated engagement data pull."},
         {t:"Morning text DNS failures", d:"LaunchAgent exits with code 1 when Mac has no internet at 7am. Not a code bug — network issue. Works when connected."},
-        {t:"Ryan Walsh Reddit account", d:"Scanner and drafts work. Account needs manual creation (burner Gmail, PFP ready, setup steps documented)."},
+        {t:"Ryan Walsh Reddit account", d:"Stopped on purpose. No made-up people."},
       ],
       them: []
     },
@@ -802,6 +788,7 @@ function showItem(cat, item, el) {
   if (cat === 'JT Sales Rep' && item === 'JT Live Tracker') loadJTData();
 }
 
+function escT(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function loadJTData() {
   var el = document.getElementById('jt-tracker');
   if (!el) return;
@@ -814,9 +801,9 @@ function loadJTData() {
       var synced = d.synced_at ? new Date(d.synced_at).toLocaleString() : 'never';
       var h = '<div style="margin-bottom:12px"><strong style="color:#C9A84C">Last sync:</strong> ' + synced + '</div>';
       h += '<div style="display:flex;gap:16px;margin-bottom:16px">';
-      h += '<div style="background:#0a2a0a;border:1px solid #0a3a0a;padding:8px 14px;border-radius:4px;text-align:center"><div style="font-size:18px;color:#0c6;font-weight:700">' + (s.closed||0) + '</div><div style="font-size:9px;color:#888">CLOSED</div></div>';
-      h += '<div style="background:#1a1a0a;border:1px solid #2a2a0a;padding:8px 14px;border-radius:4px;text-align:center"><div style="font-size:18px;color:#C9A84C;font-weight:700">' + (s.pitched||0) + '</div><div style="font-size:9px;color:#888">PITCHED</div></div>';
-      h += '<div style="background:#0a1a2a;border:1px solid #0a2a3a;padding:8px 14px;border-radius:4px;text-align:center"><div style="font-size:18px;color:#4B92DB;font-weight:700">' + (s.prospects||0) + '</div><div style="font-size:9px;color:#888">PROSPECTS</div></div>';
+      h += '<div style="background:#0a2a0a;border:1px solid #0a3a0a;padding:8px 14px;border-radius:4px;text-align:center"><div style="font-size:18px;color:#0c6;font-weight:700">' + escT(s.closed||0) + '</div><div style="font-size:9px;color:#888">CLOSED</div></div>';
+      h += '<div style="background:#1a1a0a;border:1px solid #2a2a0a;padding:8px 14px;border-radius:4px;text-align:center"><div style="font-size:18px;color:#C9A84C;font-weight:700">' + escT(s.pitched||0) + '</div><div style="font-size:9px;color:#888">PITCHED</div></div>';
+      h += '<div style="background:#0a1a2a;border:1px solid #0a2a3a;padding:8px 14px;border-radius:4px;text-align:center"><div style="font-size:18px;color:#4B92DB;font-weight:700">' + escT(s.prospects||0) + '</div><div style="font-size:9px;color:#888">PROSPECTS</div></div>';
       h += '</div>';
       var pipeline = d.pipeline || [];
       if (pipeline.length) {
@@ -825,8 +812,8 @@ function loadJTData() {
           var p = pipeline[i];
           var sc = p.stage === 'closed' ? 'background:#0a2a0a;color:#0c6;border:1px solid #0a3a0a' : p.stage === 'pitched' ? 'background:#1a1a0a;color:#C9A84C;border:1px solid #2a2a0a' : 'background:#0a1a2a;color:#4B92DB;border:1px solid #0a2a3a';
           h += '<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0d0d0d;border:1px solid #1a1a1a;border-radius:4px;margin-bottom:3px;font-size:11px">';
-          h += '<span style="flex:1;color:#ddd">' + (p.name||'?') + '</span>';
-          h += '<span style="padding:2px 8px;border-radius:3px;font-size:9px;font-weight:600;' + sc + '">' + (p.stage||'?').toUpperCase() + '</span>';
+          h += '<span style="flex:1;color:#ddd">' + escT(p.name||'?') + '</span>';
+          h += '<span style="padding:2px 8px;border-radius:3px;font-size:9px;font-weight:600;' + sc + '">' + escT(p.stage||'?').toUpperCase() + '</span>';
           h += '</div>';
         }
       } else {
@@ -838,7 +825,7 @@ function loadJTData() {
         for (var j = 0; j < Math.min(activity.length, 20); j++) {
           var a = activity[j];
           var ts = a.ts ? new Date(a.ts).toLocaleString() : '';
-          h += '<div style="padding:4px 0;border-bottom:1px solid #111;font-size:10px"><span style="color:#999">' + ts + '</span> <span style="color:#ddd">' + (a.action||'') + '</span> <span style="color:#888">' + (a.detail||'') + '</span></div>';
+          h += '<div style="padding:4px 0;border-bottom:1px solid #111;font-size:10px"><span style="color:#999">' + ts + '</span> <span style="color:#ddd">' + escT(a.action||'') + '</span> <span style="color:#888">' + escT(a.detail||'') + '</span></div>';
         }
       }
       el.innerHTML = h;

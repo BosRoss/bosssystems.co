@@ -17,6 +17,7 @@ import sys
 import json
 import subprocess
 import time
+import hmac
 import logging
 import hashlib
 from datetime import datetime
@@ -146,7 +147,6 @@ def run_claude_task(task: str) -> tuple[bool, str]:
     full_task = context_prefix + task
     cmd = [
         claude,
-        "--dangerously-skip-permissions",
         "-p",
         full_task,
     ]
@@ -176,8 +176,32 @@ def run_claude_task(task: str) -> tuple[bool, str]:
         return False, f"Error running claude: {e}"
 
 
+SECRET_FILE = os.path.join(DAEMON_HOME, "agent_secret")
+MAX_AGE = 600  # seconds
+
+
+def is_signed(msg) -> bool:
+    """The task topic is public, so a task runs only when it carries our signature.
+    sig = HMAC-SHA256(secret, "id|ts|task") in hex. No secret file, no tasks."""
+    try:
+        with open(SECRET_FILE) as f:
+            secret = f.read().strip()
+        if len(secret) < 32 or not isinstance(msg, dict):
+            return False
+        task_id, ts, task, sig = (msg[k] for k in ("id", "ts", "task", "sig"))
+        if not all(isinstance(x, str) and x for x in (task_id, task, sig)) or abs(time.time() - float(ts)) > MAX_AGE:
+            return False
+        want = hmac.new(secret.encode(), f"{task_id}|{ts}|{task}".encode(), hashlib.sha256).hexdigest()
+        return hmac.compare_digest(want.encode(), sig.encode())
+    except (OSError, KeyError, TypeError, ValueError):
+        return False
+
+
 def process_task(msg: dict, processed: set) -> None:
-    task_id = msg.get("id") or hashlib.md5(msg.get("task", "").encode()).hexdigest()[:12]
+    if not is_signed(msg):
+        log.warning("Refused a task with no valid signature")
+        return
+    task_id = msg["id"]
     if task_id in processed:
         log.info(f"Already processed task {task_id}, skipping")
         return
@@ -190,14 +214,14 @@ def process_task(msg: dict, processed: set) -> None:
     priority = msg.get("priority", "low")
     log.info(f"[{priority.upper()}] Processing task {task_id}: {task[:80]}")
 
-    ntfy_send(f"Starting task:\n{task[:200]}", title="BOSS Agent — Working")
+    ntfy_send(f"Starting task {task_id}", title="BOSS Agent — Working")
 
+    mark_processed(task_id)  # before running, so a crash cannot make it run twice
     success, output = run_claude_task(task)
-    mark_processed(task_id)
     log_action(task_id, task, output, success)
 
     status = "✅ Done" if success else "❌ Failed"
-    ntfy_msg = f"{status} [{task_id}]\n\nTask: {task[:150]}\n\nResult: {output[:500]}"
+    ntfy_msg = f"{status} [{task_id}]. Details are in log.json on the Mac."
     ntfy_send(ntfy_msg, title=f"BOSS Agent — {status}")
 
     log.info(f"Task {task_id} {'succeeded' if success else 'failed'}: {output[:200]}")

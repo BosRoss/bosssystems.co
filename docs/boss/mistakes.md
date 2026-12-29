@@ -60,4 +60,4 @@
 56. Auto-caller dry-run mode was writing to called_numbers.json and daily_call_count.json, corrupting tracking data. Fixed June 14: save_called_numbers and save_daily_count now gated by `if not dry_run`.
 57. Auto-caller and morning text failed at scheduled times because Mac network wasn't ready (DNS errors). Added wait_for_network() that retries for 90s before giving up. Fixed June 14.
 58. Same stories sent every scan cycle. Items on dashboard never expired because each scan regenerated headlines with fresh timestamps. Fixed June 10: alert dedup via alert_state.json (48h window), headlines preserve original dates from previous scan, notification format rewritten as plain English summaries. RULE: ATLAS alerts summarize what happened and why it matters. No headline dumps.
-
+59. Pages and the Mac daemon trusted input from strangers (found in the December 29, 2026 security review). RULE: never take a payment link from the web address, never put typed text into a page as code, never send customer details to a public ntfy topic, and never run a task that is not signed.

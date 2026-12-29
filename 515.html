@@ -617,6 +617,8 @@ label{display:block;color:#999;font-size:.8rem;margin-bottom:6px;text-transform:
 <div class="notify-toast" id="toast"></div>
 
 <script>
+try{localStorage.removeItem('github_token')}catch(e){} // never keep the key in the browser
+
 const STORAGE_KEY='515_content_queue';
 const HISTORY_KEY='515_content_history';
 const GITHUB_QUEUE_URL='https://raw.githubusercontent.com/BosRoss/bosssystems.co/main/515_queue.json';
@@ -777,9 +779,9 @@ async function pushFeedbackToGitHub(){
     try{const existing=await fetch(GITHUB_FEEDBACK_API,{headers:{'Accept':'application/vnd.github.v3+json'}});if(existing.ok){const d=await existing.json();sha=d.sha;}}catch(e){}
     const body={message:'515 idea feedback '+new Date().toISOString().slice(0,16),content:content};
     if(sha)body.sha=sha;
-    const token=localStorage.getItem('github_token');
-    if(!token){const t=prompt('Enter GitHub token (stored locally):');if(!t){statusEl.textContent='Cancelled';return}localStorage.setItem('github_token',t)}
-    const r=await fetch(GITHUB_FEEDBACK_API,{method:'PUT',headers:{'Authorization':'token '+localStorage.getItem('github_token'),'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const token=window._ght;
+    if(!token){const t=prompt('Enter GitHub token (kept until you close this page):');if(!t){statusEl.textContent='Cancelled';return}window._ght=t}
+    const r=await fetch(GITHUB_FEEDBACK_API,{method:'PUT',headers:{'Authorization':'token '+window._ght,'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(r.ok){statusEl.textContent='Feedback pushed at '+new Date().toLocaleTimeString();statusEl.style.color='#5B8C3E';toast('Feedback pushed to GitHub — Claude can read it now')}
     else{const err=await r.json();statusEl.textContent='Push failed: '+(err.message||r.status);statusEl.style.color='#ef4444'}
   }catch(e){statusEl.textContent='Error: '+e.message;statusEl.style.color='#ef4444'}
@@ -1644,15 +1646,15 @@ async function pushQueueToGitHub(){
     }catch(e){}
     const body={message:'515 queue sync '+new Date().toISOString().slice(0,16),content:content};
     if(sha)body.sha=sha;
-    const token=localStorage.getItem('github_token');
+    const token=window._ght;
     if(!token){
-      const t=prompt('Enter GitHub token (stored locally, needed for push):');
+      const t=prompt('Enter GitHub token (kept until you close this page, needed for push):');
       if(!t){syncEl.textContent='Cancelled';return}
-      localStorage.setItem('github_token',t);
+      window._ght=t;
     }
     const r=await fetch(GITHUB_API,{
       method:'PUT',
-      headers:{'Authorization':'token '+localStorage.getItem('github_token'),'Content-Type':'application/json'},
+      headers:{'Authorization':'token '+window._ght,'Content-Type':'application/json'},
       body:JSON.stringify(body)
     });
     if(r.ok){
@@ -1760,15 +1762,15 @@ async function pushIdeasToGitHub(){
     }catch(e){}
     const body={message:'515 idea approvals sync '+new Date().toISOString().slice(0,16),content:content};
     if(sha)body.sha=sha;
-    const token=localStorage.getItem('github_token');
+    const token=window._ght;
     if(!token){
-      const t=prompt('Enter GitHub token (stored locally, needed for push):');
+      const t=prompt('Enter GitHub token (kept until you close this page, needed for push):');
       if(!t){syncEl.textContent='Cancelled';return}
-      localStorage.setItem('github_token',t);
+      window._ght=t;
     }
     const r=await fetch(GITHUB_IDEAS_API,{
       method:'PUT',
-      headers:{'Authorization':'token '+localStorage.getItem('github_token'),'Content-Type':'application/json'},
+      headers:{'Authorization':'token '+window._ght,'Content-Type':'application/json'},
       body:JSON.stringify(body)
     });
     if(r.ok){

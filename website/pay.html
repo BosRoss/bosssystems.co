@@ -154,9 +154,7 @@ function init() {
   var params = new URLSearchParams(window.location.search);
   var product = params.get('product');
   var amount = params.get('amount');
-  var squareUrl = params.get('square');
-  var partner = params.get('partner');
-  var pname = params.get('name');
+  var partner = (params.get('partner') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
   var label = params.get('label');
   var success = params.get('success');
 
@@ -172,12 +170,12 @@ function init() {
     return;
   }
 
-  if (squareUrl) SQUARE_LINK = decodeURIComponent(squareUrl);
+  // The card link is never taken from the web address: a stranger could swap in their own.
 
   // Partner payment mode
   if (partner) {
     partnerSlug = partner;
-    partnerName = pname || partner.replace(/-/g, ' ').replace(/\b\w/g, function(l){return l.toUpperCase()});
+    partnerName = partner.replace(/-/g, ' ').replace(/\b\w/g, function(l){return l.toUpperCase()});
     setupPartnerMode(partnerName, parseInt(amount) || 0, label || '');
     return;
   }
@@ -199,7 +197,7 @@ function setupPartnerMode(name, amount, label) {
   document.getElementById('page-sub').textContent = 'Pay for services from ' + name;
   document.getElementById('guarantees').style.display = 'none';
 
-  document.getElementById('info-box').innerHTML = '<strong>Payment goes to:</strong> ' + name + ' via BOSS Systems. You\'ll receive a receipt from Square.';
+  document.getElementById('info-box').textContent = 'Payment goes to: ' + name + ' via BOSS Systems. You\'ll receive a receipt from Square.';
 
   var backLink = document.getElementById('back-link');
   backLink.textContent = '← Back to ' + name;

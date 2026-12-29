@@ -327,7 +327,7 @@ The business can now run without Boston for routine tasks. Architecture:
 1. Source sends POST to `https://jamross.app.n8n.cloud/webhook/boston-agent`
    Body: `{"task": "...", "impact_dollars": 25, "irreversible": false, "source": "..."}`
 2. BOSS AGENT Dispatch evaluates: under $50 + reversible → posts to ntfy.sh `bossai-agent-tasks`
-3. Daemon on Boston's Mac picks up the task, runs `claude --dangerously-skip-permissions -p "task"`
+3. Daemon on Boston's Mac refuses any task without a valid signature (see `is_signed` in `agent_daemon.py`), then runs `claude -p "task"` with permission checks on. The Dispatch workflow does not sign tasks yet, so the daemon refuses everything until it does.
 4. Claude Code executes it (reads files, runs scripts, calls APIs)
 5. Result sent to ntfy `bossai-bostonrossall-alerts`
 
