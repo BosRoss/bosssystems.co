@@ -15,6 +15,7 @@
   {"name": "Strix", "source": "pypi:strix-agent", "why_not_now": "Needs a paid AI key. Only for systems we own or have written permission to test."},
   {"name": "Claude-Mem", "source": "npm:claude-mem", "why_not_now": "Cloud machines are wiped, so its memory would not last here."},
   {"name": "FreeLLMAPI", "source": "github:tashfeenahmed/freellmapi", "why_not_now": "Weaker models, and work passes through many companies."},
+  {"name": "openxml-audit", "source": "pypi:openxml-audit", "why_not_now": "Not tried yet. Says it matches Microsoft's own file checker. Our excel_check.py covers the basics."},
   {"name": "Agent Reach", "source": "github:Panniantong/Agent-Reach", "why_not_now": "Uses personal logins. Its own page warns that sites may restrict the account."}
  ]
 }
