@@ -8,6 +8,7 @@
   {"name": "pdfplumber", "job": "reads text and tables from PDFs", "source": "pypi:pdfplumber", "version": "pip show pdfplumber"},
   {"name": "ReportLab", "job": "draws print PDFs", "source": "pypi:reportlab", "version": "pip show reportlab"},
   {"name": "Pillow", "job": "makes and checks images", "source": "pypi:pillow", "version": "pip show pillow"},
+  {"name": "OpenCV", "job": "checks print art", "source": "pypi:opencv-python-headless", "version": "echo unknown", "pinned": "Lives in a project folder, so check it by hand."},
   {"name": "FFmpeg", "job": "makes the short videos", "version": "ffmpeg -version", "pinned": "Comes with the cloud machine."},
   {"name": "LibreOffice", "job": "recalculates spreadsheets for tests", "version": "soffice --version", "pinned": "Comes with the cloud machine."}
  ],
